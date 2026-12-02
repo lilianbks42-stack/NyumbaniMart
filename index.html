@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nyumbani Mart – Household Essentials</title>
+<style>
+:root{--bg:#f6f6f7;--card:#fff;--tx:#1c1c1e;--mut:#6b6b72;--pri:#f68b1e;--pri2:#d9730a;--grn:#1a9b4b;--bd:#e4e4e8;--hd:#232f3e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1c1c20;--tx:#f2f2f4;--mut:#9a9aa3;--bd:#2e2e35;--hd:#0c0c0e;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+header{background:var(--hd);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
+.bar{max-width:1200px;margin:auto;display:flex;gap:12px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;color:var(--pri);cursor:pointer;white-space:nowrap}
+.search{flex:1;min-width:180px;display:flex}
+.search input{flex:1;padding:10px 12px;border:0;border-radius:6px 0 0 6px;font-size:1rem}
+.search button{border-radius:0 6px 6px 0}
+button{background:var(--pri);color:#fff;border:0;padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer;font-size:.95rem}
+button:hover{background:var(--pri2)}button.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+button.dng{background:#d33}button.sm{padding:5px 10px;font-size:.8rem}
+select,input,textarea{font:inherit;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);width:100%}
+.bar select{width:auto;padding:8px}.bar input{color:#111;background:#fff}
+nav.cats{background:var(--card);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap}
+nav.cats div{max-width:1200px;margin:auto;padding:0 10px}
+nav.cats a{display:inline-block;padding:10px 12px;color:var(--tx);cursor:pointer;font-size:.9rem}
+nav.cats a:hover,nav.cats a.on{color:var(--pri);font-weight:600}
+main{max-width:1200px;margin:auto;padding:14px}
+.hero{background:linear-gradient(120deg,#f68b1e,#d9402a);color:#fff;border-radius:12px;padding:34px 24px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.4rem)}.hero p{margin:0 0 14px;max-width:520px}
+.hero button{background:#fff;color:#d9402a}
+.usp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.usp div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;font-size:.9rem}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.cg div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px 6px;text-align:center;cursor:pointer}
+.cg div:hover{border-color:var(--pri)}.cg span{font-size:2rem;display:block}
+h2{margin:18px 0 10px;font-size:1.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 3px 12px #0002}
+.img{background:linear-gradient(135deg,#ffe8cc,#ffd0a0);font-size:3.6rem;text-align:center;padding:22px 0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .img{background:linear-gradient(135deg,#3a2a18,#2a2030)}}
+.card .in{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-size:.9rem;min-height:2.6em}.price{font-weight:700;font-size:1.05rem}.old{color:var(--mut);text-decoration:line-through;font-size:.8rem;margin-left:6px}
+.badge{background:#fde4c7;color:#b45a00;font-size:.7rem;padding:2px 6px;border-radius:4px;font-weight:700;align-self:flex-start}
+.out{color:#d33;font-size:.8rem}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:14px}
+.filters{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;height:fit-content;display:grid;gap:10px;font-size:.9rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.pd .img{font-size:8rem;border-radius:8px;padding:50px 0}
+@media(max-width:760px){.pd{grid-template-columns:1fr}.pd .img{font-size:5.5rem;padding:30px 0}}
+.qty{display:inline-flex;align-items:center;gap:8px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}.tot{font-size:1.15rem;font-weight:800}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fg .full{grid-column:1/-1}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+label{font-size:.8rem;color:var(--mut);display:block;margin-bottom:3px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.tabs button.on{background:var(--pri);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.stats div{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px}.stats b{font-size:1.4rem;display:block}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.pill{padding:2px 8px;border-radius:10px;font-size:.75rem;background:#d4f2df;color:#116b33}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal>div{background:var(--card);border-radius:12px;padding:20px;max-width:380px;width:100%;text-align:center}
+.mp{color:#1a9b4b;font-weight:800}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:.85rem}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:60;display:none}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#faf8f5;--card:#fff;--tx:#1f1d1a;--mut:#6f6a63;--pri:#1f4d3a;--pri2:#163a2b;--bd:#e8e3da;--hd:#fff;--onpri:#fff;--acc:#b5532e;--serif:Fraunces,Georgia,"Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141311;--card:#1d1b18;--tx:#f3efe8;--mut:#a39d93;--bd:#2f2c27;--hd:#141311;--pri:#86c0a1;--pri2:#a3d2b8;--onpri:#10231a;--acc:#e08a63}}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+h1,h2,h3,.logo{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+header{background:var(--hd);color:var(--tx);border-bottom:1px solid var(--bd)}
+.bar{padding:14px 20px;gap:18px}.logo{color:var(--tx);font-size:1.5rem}.logo span{color:var(--acc);margin-left:5px;font-weight:500;font-style:italic}
+.bar input,.search input{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}.bar select{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button{background:var(--pri);color:var(--onpri);border-radius:4px;font-weight:500}button:hover{background:var(--pri2)}
+button.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}button.sec:hover{background:var(--pri);color:var(--onpri)}button.dng{background:#b3261e;color:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}.bad{border-color:#b3261e!important}.err{color:#b3261e;font-size:.78rem;display:block;margin-top:3px}
+nav.cats{background:var(--bg)}nav.cats a{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:13px 14px}nav.cats a.on{color:var(--pri);box-shadow:inset 0 -2px var(--pri)}
+main{padding:24px 20px}h2{font-size:1.55rem;margin:40px 0 18px}
+.hero{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;display:grid;grid-template-columns:1.1fr 1fr;padding:0;overflow:hidden;margin-bottom:24px}
+.ht{padding:56px 44px;align-self:center}.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:12px 0}.hero p{color:var(--mut);font-size:1.05rem;max-width:440px;margin:0}
+.hero button{background:var(--pri);color:var(--onpri)}.hero button.sec{background:transparent;color:var(--pri)}.ctas{display:flex;gap:10px;margin-top:24px}
+.hv{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--bd)}.hv .img:first-child{grid-row:span 2}.hv .img{aspect-ratio:auto;min-height:150px}
+.usp div{border-radius:6px;padding:16px;color:var(--mut)}.usp b{color:var(--tx);display:block}
+.cg div{border-radius:6px;padding:20px 8px;font-weight:500}.cg svg{width:42px;height:42px;color:var(--pri);display:block;margin:0 auto 8px}
+.img{aspect-ratio:4/5;padding:0;display:flex;align-items:center;justify-content:center;font-size:0;overflow:hidden}.img svg{width:44%;color:#5a544a}.img img{width:100%;height:100%;object-fit:cover}
+.card{position:relative;border-radius:6px;transition:border-color .2s}.card:hover{box-shadow:none;border-color:var(--pri)}.card .img img,.card .img svg{transition:transform .35s}.card:hover .img img,.card:hover .img svg{transform:scale(1.05)}
+.card .in{padding:14px;gap:6px}.name{font-weight:500;min-height:2.6em}.badge{position:absolute;top:10px;left:10px;background:var(--tx);color:var(--bg);border-radius:3px;letter-spacing:.04em}
+.pd{gap:36px;padding:24px;border-radius:8px}.pd .img{padding:0;aspect-ratio:1;font-size:0;border-radius:6px}.pd h1{font-size:1.9rem}.pd button{padding:13px 22px}
+.info{list-style:none;padding:16px 0 0;margin:20px 0 0;border-top:1px solid var(--bd);color:var(--mut);font-size:.85rem;display:grid;gap:4px}
+.th{width:64px;flex:none}.th .img{aspect-ratio:1;border-radius:4px}.th svg{width:55%}
+.panel{border-radius:8px;padding:20px}.steps{display:flex;gap:8px;font-size:.8rem;color:var(--mut);flex-wrap:wrap}.steps span{padding:4px 0;border-bottom:2px solid var(--bd);flex:1;min-width:90px}.steps .on{color:var(--pri);border-color:var(--pri);font-weight:600}
+.ok{width:52px;height:52px;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;margin:0 auto 10px;font-size:1.6rem}
+footer{background:var(--card);border-top:1px solid var(--bd);margin-top:48px;text-align:left;padding:36px 20px 24px}.fw{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.fw a{display:block;color:var(--mut);padding:2px 0;cursor:pointer}.fw p{color:var(--mut)}.cp{max-width:1200px;margin:24px auto 0;color:var(--mut);font-size:.8rem}
+@media(max-width:700px){.bar{gap:10px;padding:10px 14px}.search{order:5;flex-basis:100%}.hero{grid-template-columns:1fr}.ht{padding:28px 20px}.hv{height:210px}h2{font-size:1.3rem;margin:28px 0 14px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.fw{grid-template-columns:1fr}.pd{padding:14px;gap:16px}}
+</style></head><body>
+<header><div class="bar">
+<div class="logo" onclick="go('home')">Nyumbani<span>Mart</span></div>
+<form class="search" onsubmit="event.preventDefault();doSearch()"><input id="q" placeholder="Search household products…"><button>Search</button></form>
+<select id="cur" onchange="setCur(this.value)"></select>
+<button class="sec" onclick="go('admin')">Admin</button>
+<button onclick="go('cart')" id="cartbtn">Cart</button>
+</div></header>
+<nav class="cats"><div id="catnav"></div></nav>
+<main id="app"></main>
+<footer><div class="fw"><div><div class="logo" onclick="go('home')">Nyumbani<span>Mart</span></div><p>Well-made homeware, delivered across Kenya.</p></div><div><b>Shop</b><a onclick="setCat('kitchen')">Kitchen</a><a onclick="setCat('bedding')">Bedding</a><a onclick="setCat('appliances')">Appliances</a></div><div><b>Help</b><a>Delivery &amp; returns</a><a>Pay with M-Pesa</a><a onclick="go('admin')">Admin</a></div></div><p class="cp">© 2026 Nyumbani Mart · Demo store · Prices in KES; other currencies are indicative</p></footer>
+<div id="toast"></div><div id="modal"></div>
+<script>
+const RATES={KES:{r:1,s:'KSh',d:0},USD:{r:0.0077,s:'$',d:2},EUR:{r:0.0071,s:'€',d:2},GBP:{r:0.0061,s:'£',d:2},UGX:{r:28.2,s:'USh',d:0},TZS:{r:20.0,s:'TSh',d:0}};
+let CATS=[['kitchen','Kitchen','🍳'],['cleaning','Cleaning','🧹'],['bedding','Bedding','🛏️'],['appliances','Appliances','🔌'],['storage','Storage','🧺'],['decor','Home Décor','🪴']];
+const SEED=[
+{id:1,name:'Non-stick Frying Pan 28cm',cat:'kitchen',price:1850,old:2400,stock:25,emoji:'🍳',desc:'Durable aluminium pan with a scratch-resistant non-stick coating and heat-proof handle.'},
+{id:2,name:'12-Piece Dinner Set',cat:'kitchen',price:4200,old:5500,stock:12,emoji:'🍽️',desc:'Elegant ceramic dinner set for six. Microwave and dishwasher safe.'},
+{id:3,name:'Stainless Steel Cutlery 24pc',cat:'kitchen',price:1650,stock:30,emoji:'🥄',desc:'Mirror-polished stainless steel cutlery set that resists rust and tarnish.'},
+{id:4,name:'Floor Mop & Bucket Set',cat:'cleaning',price:2300,old:2900,stock:18,emoji:'🧽',desc:'Spin mop with microfibre heads and a built-in wringer bucket.'},
+{id:5,name:'Multi-purpose Cleaner 5L',cat:'cleaning',price:780,stock:60,emoji:'🧴',desc:'Fresh-scented concentrate for floors, tiles and surfaces.'},
+{id:6,name:'Cotton Bedsheet Set (6x6)',cat:'bedding',price:2750,old:3400,stock:20,emoji:'🛏️',desc:'Soft 100% cotton sheet set with two pillowcases.'},
+{id:7,name:'Fleece Blanket Queen',cat:'bedding',price:1950,stock:22,emoji:'🧣',desc:'Warm, lightweight and easy-care fleece blanket.'},
+{id:8,name:'Electric Kettle 1.8L',cat:'appliances',price:2100,old:2600,stock:15,emoji:'☕',desc:'Fast-boil stainless steel kettle with auto shut-off.'},
+{id:9,name:'Blender 1.5L 500W',cat:'appliances',price:4800,old:6000,stock:9,emoji:'🥤',desc:'Powerful blender with stainless blades and a shatter-proof jug.'},
+{id:10,name:'Microwave Oven 20L',cat:'appliances',price:12500,stock:5,emoji:'📟',desc:'Compact 20-litre microwave with 6 power levels and a defrost function.'},
+{id:11,name:'Plastic Storage Boxes (3pc)',cat:'storage',price:1450,stock:40,emoji:'📦',desc:'Stackable boxes with secure lids. Ideal for wardrobes and pantry.'},
+{id:12,name:'Laundry Basket Foldable',cat:'storage',price:890,stock:35,emoji:'🧺',desc:'Collapsible laundry basket that folds flat for easy storage.'},
+{id:13,name:'Artificial Plant with Pot',cat:'decor',price:1200,stock:28,emoji:'🪴',desc:'Realistic faux plant that brightens any room with no watering.'},
+{id:14,name:'Wall Clock Modern 40cm',cat:'decor',price:1350,old:1700,stock:0,emoji:'🕰️',desc:'Silent sweep movement wall clock with a minimalist design.'}];
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SEED2=[
+{id:1,name:'Stone Non-Stick Granite Deep Frying Pan',cat:'kitchen',price:1399,old:2000,stock:18,desc:'Scratch-resistant deep skillet with a stay-cool handle for oil-free cooking. Suits gas and electric stoves.'},
+{id:2,name:'Granite Heavy Chapati / Crepe Pan 28cm',cat:'kitchen',price:2899,stock:14,desc:'Heavy 28cm non-stick flat pan for chapati, crepes and pizza, with an easy-grip plastic handle.'},
+{id:3,name:'Tower SmartStart Gourmet 24cm Aluminium Frying Pan',cat:'kitchen',price:8550,old:9500,stock:6,desc:'Aeroglide non-stick coating that is easy to clean and dishwasher safe. Suitable for all hob types except induction.'},
+{id:4,name:'AILYONS FK-0308 Stainless Steel 1.8L Electric Kettle (White)',cat:'appliances',price:1100,old:1400,stock:22,desc:'1.8-litre stainless steel electric kettle for fast boiling hot drinks and instant meals.'},
+{id:5,name:'Sonar 1.8L Stainless Steel Electric Kettle',cat:'appliances',price:1050,old:2500,stock:12,desc:'1500W kettle with a wide mouth for easy cleaning and a 12-month warranty.'},
+{id:6,name:'AILYONS TYB-205 Blender 2-in-1 with Grinder 1.5L',cat:'appliances',price:1699,old:3699,stock:15,desc:'1.5L jug with a 300W motor, overheat protection and stainless steel blades, plus a grinder for spices and coffee. 1-year warranty.'},
+{id:7,name:'Lyons FY-B906 Stainless Steel Blender with Glass Jar 1.5L',cat:'appliances',price:2299,old:3799,stock:8,desc:'350W 2-in-1 blender and grinder with a glass jar. 1-year warranty.'},
+{id:8,name:'Mika MBLR304 3-in-1 Blender with Grinder and Chopper 1.5L',cat:'appliances',price:7995,old:9995,stock:5,desc:'400W blender with 4 speeds, pulse function, grinder, chopper and a stainless steel filter.'},
+{id:9,name:'360° Spin Magic Mop and Bucket Set',cat:'cleaning',price:2080,old:4000,stock:20,desc:'No-electricity spin mop with microfibre head for floors, walls, windowsills and even car interiors.'},
+{id:10,name:'Heavy Duty Spin Mop with Bucket (Dark Blue)',cat:'cleaning',price:2199,old:3699,stock:16,desc:'Heavy-duty floor cleaning set with a spin wringer bucket and washable mop head.'},
+{id:11,name:'TC 6x6 White Plain Bedsheet Set, 4 Pieces',cat:'bedding',price:1998,old:2399,stock:25,desc:'Set of two bedsheets and two pillowcases in plain white, sized for a 6x6 bed.'},
+{id:12,name:'Flat Bedsheet 6x6 White Stripe',cat:'bedding',price:3200,stock:10,desc:'Crisp white striped flat bedsheet for a 6x6 bed.'}];
+CATS=CATS.filter(c=>SEED2.some(p=>p.cat===c[0]));
+const MIG=!ld('nm_v2',0);let P=MIG?SEED2:ld('nm_products',SEED2);sv('nm_v2',1);let O=ld('nm_orders',[]),C=MIG?[]:ld('nm_cart',[]),cur=ld('nm_cur','KES'),admin=false,tab='stats',F={q:'',cat:'',sort:'new',max:0},editId=null;
+if(!RATES[cur])cur='KES';
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=k=>{const c=RATES[cur];return c.s+' '+(k*c.r).toLocaleString('en-KE',{minimumFractionDigits:c.d,maximumFractionDigits:c.d})};
+const kes=k=>'KSh '+Math.round(k).toLocaleString('en-KE');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2000)}
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+function setCur(c){cur=c;sv('nm_cur',c);route()}
+function doSearch(){F={q:$('#q').value.trim(),cat:'',sort:'new',max:0};go('shop')}
+function setCat(c){F={q:'',cat:c,sort:'new',max:0};go('shop')}
+function totals(){const sub=C.reduce((s,i)=>{const p=P.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0)},0);const ship=sub===0?0:sub>=5000?0:300;return{sub,ship,total:sub+ship,vat:Math.round((sub+ship)*16/116)}}
+const ART={kitchen:'<circle cx="44" cy="54" r="26"/><circle cx="44" cy="54" r="19"/><rect x="70" y="50" width="26" height="8" rx="4"/>',cleaning:'<path d="M27 42h46l-5 40H32z"/><ellipse cx="50" cy="42" rx="23" ry="5"/><path d="M27 42C27 18 73 18 73 42"/>',bedding:'<rect x="14" y="52" width="72" height="20" rx="3"/><path d="M14 72v10M86 72v10M14 52V34M24 52v-8h22v8"/>',appliances:'<path d="M30 82V46c0-9 40-9 40 0v36z"/><path d="M70 54l14-12M30 54c-15 0-15 20 0 20M38 38h24"/>',storage:'<rect x="20" y="40" width="60" height="42" rx="3"/><rect x="15" y="28" width="70" height="13" rx="3"/><path d="M42 54h16"/>',decor:'<path d="M36 66h28l-4 20H40z"/><path d="M50 66V38M50 54c-14 0-19-11-19-19 12 0 19 6 19 19M50 48c12 0 17-9 17-17-10 0-17 6-17 17"/>'};
+const BG={kitchen:'#efe6d9',cleaning:'#e2eae7',bedding:'#e8e3ed',appliances:'#e5e8ec',storage:'#ece8dc',decor:'#e3ebe0'};
+const ico=c=>`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[c]||ART.storage}</svg>`;
+const pic=p=>`<div class="img" style="background:${BG[p.cat]||'#eee'}">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" loading="lazy">`:ico(p.cat)}</div>`;
+const steps=n=>`<div class="steps">${['Cart','Details &amp; payment','Confirmation'].map((s,i)=>`<span class="${i+1===n?'on':''}">${i+1}. ${s}</span>`).join('')}</div>`;
+let pimg='';
+function upImg(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pimg=c.toDataURL('image/jpeg',.82);toast('Photo ready – press Save')};im.src=r.result};r.readAsDataURL(f)}
+function chk(){document.querySelectorAll('.err').forEach(e=>e.remove());document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));let ok=true;const bad=(id,m)=>{const e=$('#'+id);e.classList.add('bad');e.insertAdjacentHTML('afterend','<small class="err">'+m+'</small>');if(ok)e.focus();ok=false};
+if(!$('#cn').value.trim())bad('cn','Please enter your full name');const em=$('#ce').value.trim();if(em&&!/^\S+@\S+\.\S+$/.test(em))bad('ce','Enter a valid email address');
+if(!$('#ca').value.trim())bad('ca','Please enter a delivery address');if(!normPhone($('#mp').value))bad('mp','Use a Safaricom number such as 0712 345 678');return ok}
+function cardH(p){return `<div class="card" onclick="go('p-${p.id}')">${pic(p)}<div class="in">${p.old?`<span class="badge">-${Math.round(100-p.price/p.old*100)}%</span>`:''}<div class="name">${esc(p.name)}</div><div><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div>${p.stock<=0?'<div class="out">Out of stock</div>':`<button class="sm" onclick="event.stopPropagation();add(${p.id})">Add to cart</button>`}</div></div>`}
+function add(id,q=1){const p=P.find(x=>x.id===id);if(!p||p.stock<=0)return;const i=C.find(x=>x.id===id);const n=(i?i.qty:0)+q;if(n>p.stock){toast('Only '+p.stock+' in stock');return}i?i.qty=n:C.push({id,qty:q});sv('nm_cart',C);upd();toast('Added to cart')}
+function chg(id,d){const i=C.find(x=>x.id===id),p=P.find(x=>x.id===id);i.qty+=d;if(i.qty>p.stock)i.qty=p.stock;if(i.qty<=0)C=C.filter(x=>x.id!==id);sv('nm_cart',C);route()}
+function upd(){$('#cartbtn').textContent='Cart ('+C.reduce((s,i)=>s+i.qty,0)+')'}
+function home(){const feat=P.filter(p=>p.old&&p.stock>0).slice(0,6),nw=P.slice(-6);
+return `<section class="hero"><div class="ht"><span class="eyebrow">The home essentials edit</span><h1>Considered pieces for every room</h1><p>Well-made kitchenware, bedding and appliances, delivered across Kenya and paid for in seconds with M-Pesa.</p><div class="ctas"><button onclick="setCat('')">Shop the collection</button><button class="sec" onclick="setCat('kitchen')">Kitchen</button></div></div><div class="hv">${pic({cat:'kitchen'})}${pic({cat:'bedding'})}${pic({cat:'decor'})}</div></section>
+<div class="usp"><div><b>Free delivery</b>On orders over KSh 5,000</div><div><b>Pay with M-Pesa</b>Secure STK push to your phone</div><div><b>7-day returns</b>On eligible items</div></div>
+<h2>Shop by category</h2><div class="cg">${CATS.map(c=>`<div onclick="setCat('${c[0]}')">${ico(c[0])}${c[1]}</div>`).join('')}</div>
+<h2>Current offers</h2><div class="grid">${feat.map(cardH).join('')}</div><h2>New arrivals</h2><div class="grid">${nw.map(cardH).join('')}</div>`}
+function shop(){let l=P.filter(p=>(!F.cat||p.cat===F.cat)&&(!F.q||(p.name+p.desc).toLowerCase().includes(F.q.toLowerCase()))&&(!F.max||p.price<=F.max));
+if(F.sort==='lo')l.sort((a,b)=>a.price-b.price);if(F.sort==='hi')l.sort((a,b)=>b.price-a.price);
+const t=F.cat?CATS.find(c=>c[0]===F.cat)[1]:F.q?'Results for “'+esc(F.q)+'”':'All products';
+return `<h2>${t} (${l.length})</h2><div class="layout"><div class="filters"><div><label>Category</label><select onchange="F.cat=this.value;route()"><option value="">All</option>${CATS.map(c=>`<option value="${c[0]}" ${F.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></div><div><label>Max price (KES)</label><input type="number" min="0" value="${F.max||''}" onchange="F.max=+this.value;route()" placeholder="No limit"></div><div><label>Sort by</label><select onchange="F.sort=this.value;route()"><option value="new">Newest</option><option value="lo" ${F.sort==='lo'?'selected':''}>Price: low to high</option><option value="hi" ${F.sort==='hi'?'selected':''}>Price: high to low</option></select></div><button class="sec sm" onclick="$('#q').value='';setCat('')">Clear filters</button></div>
+<div class="grid">${l.map(cardH).join('')||'<p>No products match your search.</p>'}</div></div>`}
+function prod(id){const p=P.find(x=>x.id===id);if(!p)return '<p>Product not found.</p>';const rel=P.filter(x=>x.cat===p.cat&&x.id!==id).slice(0,4);
+return `<p><a href="#shop" style="color:var(--pri)">← Back to shop</a></p><div class="pd">${pic(p)}<div><h1 style="margin-top:0">${esc(p.name)}</h1><div class="price" style="font-size:1.6rem">${fmt(p.price)}${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div><p style="color:var(--mut)">${CATS.find(c=>c[0]===p.cat).slice(1,2)} · ${p.stock>0?`<span style="color:var(--grn)">${p.stock} in stock</span>`:'<span class="out">Out of stock</span>'}</p><p>${esc(p.desc)}</p>${p.stock>0?`<div class="qty"><button class="sec sm" onclick="pq(-1)">−</button><b id="pq">1</b><button class="sec sm" onclick="pq(1)">+</button></div> <button onclick="add(${p.id},+$('#pq').textContent)">Add to cart</button> <button class="sec" onclick="add(${p.id},+$('#pq').textContent);go('cart')">Buy now</button>`:''}<ul class="info"><li>Free delivery over KSh 5,000</li><li>Secure payment via M-Pesa (charged in KES)</li><li>7-day returns on eligible items</li></ul></div></div>${rel.length?`<h2>You may also like</h2><div class="grid">${rel.map(cardH).join('')}</div>`:''}`}
+function pq(d){const e=$('#pq');e.textContent=Math.max(1,+e.textContent+d)}
+function cart(){if(!C.length)return `<div class="panel"><h2>Your cart is empty</h2><button onclick="setCat('')">Continue shopping</button></div>`;const t=totals();
+return `${steps(1)}<h2>Shopping cart</h2><div class="two"><div class="panel">${C.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="row"><div style="display:flex;gap:10px;align-items:center"><span class="th">${pic(p)}</span><div>${esc(p.name)}<br><small>${fmt(p.price)} each</small></div></div><div class="qty"><button class="sec sm" onclick="chg(${p.id},-1)">−</button>${i.qty}<button class="sec sm" onclick="chg(${p.id},1)">+</button></div><b>${fmt(p.price*i.qty)}</b></div>`}).join('')}</div>
+<div class="panel"><h3 style="margin-top:0">Summary</h3><div class="row"><span>Subtotal</span><span>${fmt(t.sub)}</span></div><div class="row"><span>Delivery</span><span>${t.ship?fmt(t.ship):'Free'}</span></div><div class="row"><span>VAT (incl. 16%)</span><span>${fmt(t.vat)}</span></div><div class="row tot"><span>Total</span><span>${fmt(t.total)}</span></div>${cur!=='KES'?`<small style="color:var(--mut)">M-Pesa charges ${kes(t.total)}</small>`:''}<br><br><button style="width:100%" onclick="go('checkout')">Checkout</button></div></div>`}
+function checkout(){if(!C.length)return cart();const t=totals();
+return `${steps(2)}<h2>Checkout</h2><div class="two"><div class="panel"><h3 style="margin-top:0">Delivery details</h3><div class="fg"><div><label>Full name</label><input id="cn"></div><div><label>Email</label><input id="ce" type="email"></div><div><label>County</label><select id="cc">${['Nairobi','Mombasa','Kisumu','Nakuru','Eldoret','Kiambu','Machakos','Kajiado','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><div><label>Contact phone</label><input id="cp" type="tel" placeholder="07XX XXX XXX"></div><div class="full"><label>Delivery address</label><textarea id="ca" rows="2"></textarea></div></div>
+<h3>Payment</h3><p><span class="mp">M-PESA</span> – you will get a prompt on your phone to enter your PIN.</p><label>M-Pesa phone number</label><input id="mp" type="tel" placeholder="07XX XXX XXX"><br><br><button onclick="pay()">Pay ${kes(t.total)} with M-Pesa</button></div>
+<div class="panel"><h3 style="margin-top:0">Order summary</h3>${C.map(i=>{const p=P.find(x=>x.id===i.id);return `<div class="row"><span>${i.qty} × ${esc(p.name)}</span></div>`}).join('')}<div class="row"><span>Delivery</span><span>${t.ship?fmt(t.ship):'Free'}</span></div><div class="row tot"><span>Total</span><span>${fmt(t.total)}</span></div><small>Charged in KES: ${kes(t.total)}</small></div></div>`}
+function normPhone(v){v=v.replace(/[\s+-]/g,'');if(/^0[71]\d{8}$/.test(v))return '254'+v.slice(1);if(/^254[71]\d{8}$/.test(v))return v;return null}
+function pay(){const n=$('#cn').value.trim(),a=$('#ca').value.trim(),ph=normPhone($('#mp').value);
+if(!chk())return;
+const t=totals();$('#modal').innerHTML=`<div class="modal"><div><div class="mp" style="font-size:1.4rem">M-PESA</div><p>STK push sent to <b>+${ph}</b><br>Pay <b>${kes(t.total)}</b> to Nyumbani Mart</p><input id="pin" type="password" maxlength="4" inputmode="numeric" placeholder="M-Pesa PIN (demo: any 4 digits)" style="text-align:center"><br><br><button onclick="confirmPay('${ph}')">Confirm</button> <button class="sec" onclick="$('#modal').innerHTML=''">Cancel</button></div></div>`}
+// PRODUCTION: replace stkPush() with a call to your own backend, which calls Safaricom Daraja
+// (POST /mpesa/stkpush/v1/processrequest) and confirms payment via the CallBackURL. Never put Daraja keys in browser code.
+function stkPush(phone,amount){return new Promise(r=>setTimeout(()=>r({ok:true,receipt:'S'+Math.random().toString(36).slice(2,11).toUpperCase()}),1800))}
+async function confirmPay(ph){if(!/^\d{4}$/.test($('#pin').value))return toast('Enter a 4-digit PIN');
+$('#modal').querySelector('.modal>div').innerHTML='<p class="mp">Processing payment…</p>';const t=totals();const r=await stkPush(ph,t.total);$('#modal').innerHTML='';
+if(!r.ok)return toast('Payment failed');
+const id='ORD'+(1001+O.length);const items=C.map(i=>{const p=P.find(x=>x.id===i.id);p.stock-=i.qty;return{id:p.id,name:p.name,emoji:p.emoji,price:p.price,qty:i.qty}});
+O.unshift({id,date:new Date().toISOString(),name:$('#cn').value,email:$('#ce').value,phone:$('#cp').value,county:$('#cc').value,addr:$('#ca').value,mpesa:ph,receipt:r.receipt,items,sub:t.sub,ship:t.ship,total:t.total,status:'Paid'});
+C=[];sv('nm_cart',C);sv('nm_orders',O);sv('nm_products',P);upd();go('order-'+id)}
+function order(id){const o=O.find(x=>x.id===id);if(!o)return '<p>Order not found on this device.</p>';
+return `${steps(3)}<div class="panel" style="text-align:center"><div class="ok">✓</div><h2 style="margin:0">Thank you, ${esc(o.name)}!</h2><p>Your order <b>${o.id}</b> is confirmed. M-Pesa receipt: <b>${o.receipt}</b></p></div><div class="panel">${o.items.map(i=>`<div class="row"><span>${i.qty} × ${esc(i.name)}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}<div class="row"><span>Delivery</span><span>${o.ship?fmt(o.ship):'Free'}</span></div><div class="row tot"><span>Total</span><span>${fmt(o.total)}</span></div><p>Delivering to: ${esc(o.addr)}, ${esc(o.county)}<br>Status: <span class="pill">${o.status}</span></p><button onclick="setCat('')">Continue shopping</button></div>`}
+function adminV(){if(!admin)return `<div class="panel" style="max-width:360px;margin:auto"><h2 style="margin-top:0">Admin login</h2><label>Password (demo: admin123)</label><input id="ap" type="password" onkeydown="if(event.key==='Enter')alogin()"><br><br><button onclick="alogin()">Sign in</button></div>`;
+const rev=O.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+o.total,0);let b='';
+if(tab==='stats')b=`<div class="stats"><div><b>${kes(rev)}</b>Revenue</div><div><b>${O.length}</b>Orders</div><div><b>${P.length}</b>Products</div><div><b>${P.filter(p=>p.stock<=5).length}</b>Low stock</div></div><p style="color:var(--mut)">Data is saved in this browser only. A live store needs a database and server.</p>`;
+if(tab==='products'){const e=P.find(p=>p.id===editId)||{};b=`<div class="panel"><h3 style="margin-top:0">${editId?'Edit':'Add'} product</h3><div class="fg"><div><label>Name</label><input id="fn" value="${esc(e.name)}"></div><div><label>Category</label><select id="fc">${CATS.map(c=>`<option value="${c[0]}" ${e.cat===c[0]?'selected':''}>${c[1]}</option>`).join('')}</select></div><div><label>Price (KES)</label><input id="fp" type="number" value="${e.price||''}"></div><div><label>Old price (optional)</label><input id="fo" type="number" value="${e.old||''}"></div><div><label>Stock</label><input id="fs" type="number" value="${e.stock==null?'':e.stock}"></div><div><label>Emoji icon</label><input id="fe" value="${esc(e.emoji||'📦')}"></div><div class="full"><label>Product photo (optional – replaces the illustration)</label><input type="file" accept="image/*" onchange="upImg(this)"></div><div class="full"><label>Description</label><textarea id="fd" rows="2">${esc(e.desc)}</textarea></div></div><br><button onclick="saveP()">Save</button> ${editId?'<button class="sec" onclick="editId=null;route()">Cancel</button>':''}</div>
+<div class="panel tw"><table><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>${P.map(p=>`<tr><td class="th">${pic(p)}</td><td>${esc(p.name)}</td><td>${p.cat}</td><td>${kes(p.price)}</td><td>${p.stock}</td><td><button class="sm" onclick="editId=${p.id};route()">Edit</button> <button class="sm dng" onclick="delP(${p.id})">Delete</button></td></tr>`).join('')}</table></div>`}
+if(tab==='orders')b=`<div class="panel tw">${O.length?`<table><tr><th>Order</th><th>Date</th><th>Customer</th><th>Phone</th><th>Total</th><th>M-Pesa</th><th>Status</th></tr>${O.map(o=>`<tr><td><a href="#order-${o.id}" style="color:var(--pri)">${o.id}</a></td><td>${new Date(o.date).toLocaleDateString()}</td><td>${esc(o.name)}</td><td>${esc(o.phone||o.mpesa)}</td><td>${kes(o.total)}</td><td>${o.receipt}</td><td><select style="width:auto" onchange="ost('${o.id}',this.value)">${['Paid','Processing','Shipped','Delivered','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'No orders yet.'}</div>`;
+return `<h2>Admin dashboard</h2><div class="tabs">${['stats','products','orders'].map(t=>`<button class="${tab===t?'on':''}" onclick="tab='${t}';route()">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}<button class="sec" onclick="admin=false;route()">Log out</button></div>${b}`}
+function alogin(){if($('#ap').value==='admin123'){admin=true;route()}else toast('Wrong password')}
+function saveP(){const n=$('#fn').value.trim(),pr=+$('#fp').value;if(!n||!(pr>0))return toast('Name and valid price required');
+const d={name:n,cat:$('#fc').value,price:pr,old:+$('#fo').value||0,stock:Math.max(0,+$('#fs').value||0),emoji:$('#fe').value||'📦',desc:$('#fd').value,img:pimg||(editId&&(P.find(p=>p.id===editId)||{}).img)||''};if(!d.img)delete d.img;pimg='';
+if(!d.old)delete d.old;if(editId){const i=P.findIndex(p=>p.id===editId);P[i]={id:editId,...d}}else P.push({id:Math.max(0,...P.map(p=>p.id))+1,...d});
+editId=null;sv('nm_products',P);toast('Saved');route()}
+function delP(id){if(confirm('Delete this product?')){P=P.filter(p=>p.id!==id);C=C.filter(i=>i.id!==id);sv('nm_products',P);sv('nm_cart',C);route()}}
+function ost(id,s){O.find(o=>o.id===id).status=s;sv('nm_orders',O);toast('Order updated')}
+function route(){const h=location.hash.slice(1)||'home';let v;
+if(h==='home')v=home();else if(h==='shop')v=shop();else if(h==='cart')v=cart();else if(h==='checkout')v=checkout();else if(h==='admin')v=adminV();
+else if(h.startsWith('p-'))v=prod(+h.slice(2));else if(h.startsWith('order-'))v=order(h.slice(6));else v=home();
+$('#app').innerHTML=v;$('#cur').innerHTML=Object.keys(RATES).map(c=>`<option ${c===cur?'selected':''}>${c}</option>`).join('');
+$('#catnav').innerHTML=`<a onclick="go('home')">Home</a>`+CATS.map(c=>`<a class="${F.cat===c[0]&&h==='shop'?'on':''}" onclick="setCat('${c[0]}')">${c[1]}</a>`).join('');upd();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script></body></html>
